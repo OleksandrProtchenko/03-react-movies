@@ -1,5 +1,12 @@
 import axios from 'axios';
-import type { Movie, TMDBResponse } from '../types/movie';
+import type { Movie } from '../types/movie';
+
+export interface TMDBResponse<T> {
+  page: number;
+  results: T[];
+  total_pages: number;
+  total_results: number;
+}
 
 const movieInstance = axios.create({
   baseURL: 'https://api.themoviedb.org/3/search',
@@ -8,7 +15,7 @@ const movieInstance = axios.create({
 const token = import.meta.env.VITE_TMDB_TOKEN;
 
 interface SearchMovie {
-  searchMovieValue?: string;
+  searchMovieValue: string;
 }
 
 export const fetchMovies = async ({
