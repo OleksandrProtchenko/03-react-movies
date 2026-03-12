@@ -5,7 +5,7 @@ import type { Movie } from '../../types/movie';
 import SearchBar from '../SearchBar/SearchBar';
 import './App.module.css';
 import MovieGrid from '../MovieGrid/MovieGrid';
-import MovieModal from '../ModieModal/MovieModal';
+import MovieModal from '../MovieModal/MovieModal';
 import Loader from '../Loader/Loader';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
 
@@ -37,7 +37,7 @@ function App() {
 
   return (
     <>
-      <SearchBar onSearch={handleSearch} />
+      <SearchBar onSubmit={handleSearch} />
 
       {loading && <Loader />}
       {error && <ErrorMessage />}
